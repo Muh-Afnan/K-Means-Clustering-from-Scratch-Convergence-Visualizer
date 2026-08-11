@@ -1,0 +1,3 @@
+def plot_clusters(X, labels, centroids): ...
+def plot_convergence(inertia_history): ...  # inertia = sum of squared distances
+def plot_elbow(X, max_k=10): ...           # find optimal K
