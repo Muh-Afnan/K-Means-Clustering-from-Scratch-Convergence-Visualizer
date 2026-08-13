@@ -4,6 +4,7 @@ class KMeans:
         self.k = k
         self.max_iters = max_iters
         self.tolerance = tolerance
+        self.centroids = None
     
     def fit(self, X) -> None: ...
     
@@ -11,11 +12,18 @@ class KMeans:
     
     def _init_centroids(self, X) -> list:
         indices = random.sample(range(len(X)), self.k)
-        return [X[i] for i in indices]
+        self.centroids = [X[i] for i in indices]
+        return self.centroids
     
-    def _assign_clusters(self, X) -> list[int]: ...  # step 2
-    
-    def _update_centroids(self, X, labels) -> list: ...  # step 3
+    def _assign_clusters(self, X) -> list[int]:
+        labels = []
+        for point in X:
+            distances = [self._distance(point,centriod) for centriod in self.centroids]
+            labels.append(distances.index(min(distances)))
+        return labels
+
+    def _update_centroids(self, X, labels) -> list:
+        
     
     def _distance(self, a:list[int | float], b:list[int | float]) -> float:
         return sum((a_i-b_i)**2 for a_i,b_i in zip(a,b))**0.5
